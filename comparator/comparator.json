@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "CST",
+  "definition_names": [],
+  "theorem_names": [
+    "CST.thmB_semicircle_probability",
+    "CST.thmB_semicircle_moments",
+    "CST.thmB_split_law",
+    "CST.thmB_inert_law",
+    "CST.thmB_isogenous_second_moment",
+    "CST.thmF_identity_covariance",
+    "CST.thmF_joint_covariance",
+    "CST.sec10_2_sign_bound",
+    "CST.sec10_2_sign_densities",
+    "CST.sec10_4_support",
+    "CST.sec10_4_root_bound",
+    "CST.thmF_sign_density",
+    "CST.sec10_4_dihedral",
+    "CST.thmG_split_moments",
+    "CST.thmG_exchanging_moments",
+    "CST.thmG_values",
+    "CST.sec11_6_saturation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
