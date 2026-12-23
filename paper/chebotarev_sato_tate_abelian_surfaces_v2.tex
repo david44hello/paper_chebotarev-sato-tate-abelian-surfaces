@@ -8,7 +8,7 @@
 \usepackage{tikz,pgfplots}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
-\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue]{hyperref}
 
 \hypersetup{
   pdftitle={Chebotarev-Sato-Tate Laws Hold for All 33 Nongeneric Abelian Surface Groups in Number Field Towers},
@@ -32,20 +32,30 @@
 \subjclass[2020]{Primary 11G10, 11R45; Secondary 11F80, 11F70}
 \keywords{Sato--Tate groups, Chebotarev density theorem, abelian surfaces, restriction of scalars, potential automorphy}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.1\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25327276}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/JAQWS.ESFKK}{mathpreprints.org/JAQWS.ESFKK}
 \end{center}
 \vspace{0.35\baselineskip}
 
 \begin{abstract}
-We prove Chebotarev--Sato--Tate equidistribution for all $33$ nongeneric Sato--Tate groups of abelian surfaces over $\mathbb{Q}$ across towers of number fields. Given a totally real or CM Galois extension $R/\mathbb{Q}$, a metabelian Galois extension $K/\mathbb{Q}$, and a cyclic tower $Y$ over any subfield of $R$, the joint distribution holds on every intermediate field $Y\subseteq M\subseteq YRK$ in every conjugacy class of $\operatorname{Gal}(YRK/M)$ with actual joint component weights. No modularity or disjointness assumption is made. Let $A$ be an elliptic curve without geometric CM over a quadratic extension $D/F$ of totally real or CM fields. For geometrically nonisogenous non-CM conjugates, the two traces of $\operatorname{Res}_{D/F}A$ at split primes are independent semicircles, and we prove an inert upper-norm semicircle law: the trace at inert primes, which have density zero on $D$ and are counted through their upper norm, is again semicircular. For geometrically isogenous conjugates the inert trace is distributed as $\eta(x^2-2)$ on each cell of the isogeny sign $\eta=\pm1$, with $x$ semicircular. The semicircle-law calculations from stated hypotheses are verified in Lean.\footnotemark
+We prove Chebotarev--Sato--Tate equidistribution for all $33$ nongeneric Sato--Tate groups of abelian surfaces over $\mathbb{Q}$ across towers of number fields. Given a totally real or CM Galois extension $R/\mathbb{Q}$, a metabelian Galois extension $K/\mathbb{Q}$, and a cyclic tower $Y$ over any subfield of $R$, the joint distribution holds on every intermediate field $Y\subseteq M\subseteq YRK$ in every conjugacy class of $\operatorname{Gal}(YRK/M)$ with actual joint component weights. No modularity or disjointness assumption is made. Let $A$ be an elliptic curve without geometric CM over a quadratic extension $D/F$ of totally real or CM fields. For geometrically nonisogenous non-CM conjugates, the two traces of $\operatorname{Res}_{D/F}A$ at split primes are independent semicircles, and we prove an inert upper-norm semicircle law: the trace at inert primes, which have density zero on $D$ and are counted through their upper norm, is again semicircular. For geometrically isogenous conjugates the inert trace is distributed as $\eta(x^2-2)$ on each cell of the isogeny sign $\eta=\pm1$, with $x$ semicircular.\footnotemark[2]
 \end{abstract}
-\footnotetext{The arithmetic theorems, including Theorem A, remain outside Lean. Given the stated character means and Weil bounds, the deductions this paper draws from them for the semicircle laws of Theorem B, and the fact that the isogenous inert law has second moment two, are verified in Lean 4 from Lean's three standard axioms. The moment deductions of the companion papers in this series are also verified in the same repository. These proofs were checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_chebotarev-sato-tate-abelian-surfaces/tree/v1/lean}}
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_chebotarev-sato-tate-abelian-surfaces/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-17, 21:15 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25327276}{doi:10.5281/zenodo.25327276} (latest \href{https://doi.org/10.5281/zenodo.25327275}{25327275}) $\cdot$ \href{https://github.com/david44hello/paper_chebotarev-sato-tate-abelian-surfaces/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.03683}{Hexagon 2612.03683}
+\item \textbf{2026-12-23, 13:50 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25567639}{doi:10.5281/zenodo.25567639} $\cdot$ \href{https://github.com/david44hello/paper_chebotarev-sato-tate-abelian-surfaces/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_chebotarev-sato-tate-abelian-surfaces/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 7 of 17 checked statements are proved unconditionally (semicircle probability mass and Catalan moments in~Theorem~B, the isogenous inert second moment in~Theorem~B, trace-support and root bounds in~Section~10.4, dihedral generation of order eight in~Section~10.4, and the explicit eighth and fourth moment values in~Theorem~G), and 10 (the split and inert semicircle laws of~Theorem~B, identity and joint covariance of~Theorem~F, general and explicit sign-density bounds of~Section~10.2 and~Theorem~F, split and exchanging degree-eight moment averages of~Theorem~G, and untwisted integral-order saturation in~Section~11.6) are proved from the Weil and Hasse bounds cited from~\cite{FKRS} together with unformalized automorphic L-function, prime-mean vanishing, and germ pole-order results established in~Sections~2--4, 10.2, and~11.2--11.6 of this paper, additionally assuming eventually nonempty samples for the split and inert laws of~Theorem~B and the split and exchanging moment averages of~Theorem~G and eventually positive linear averages with the specified lower-mode and paired integer limits for saturation, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~A, C, D, E, H, and~I, prime-counting and Chebotarev steps of~Theorem~B, automorphic L-functions and potential modularity of~Section~10 and~Theorem~F, E7/E8 constant terms, twisted endoscopy, and twisted saturation of~Theorem~G, and the unconditional arithmetic statements of~Theorems~A--I are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:1}
 
@@ -907,7 +917,7 @@ For an exchanging test keep the projection to its component by the line $\epsilo
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 

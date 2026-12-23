@@ -1,11 +1,11 @@
 # Chebotarev-Sato-Tate Laws Hold for All 33 Nongeneric Abelian Surface Groups in Number Field Towers
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
-
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Chebotarev-Sato-Tate Laws Hold for All 33 Nongeneric Abelian Surface Groups in Number Field Towers* (Part I).
-
-This repository accompanies a series of four papers. The Lean proofs concern Theorem B of Part I (this paper) and Theorems F and G and Section 11.6 of Part IV. Section numbers are the same throughout the series; the line numbers in `lean/CLAIM_MAP.tsv` refer to the original combined manuscript.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/JAQWS.ESFKK  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25567639  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25327275  
+**Hexagon:** https://hexagonmath.org/2612.03683  
 
 ## Summary
 
@@ -13,17 +13,14 @@ We prove Chebotarev–Sato–Tate equidistribution for all `33` nongeneric Sato�
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/chebotarev_sato_tate_abelian_surfaces_part1_v1.pdf` | Frozen `v1` manuscript PDF (Part I, 39 pages) |
-| `paper/chebotarev_sato_tate_abelian_surfaces_part1.tex` | Public LaTeX source for Part I `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`17` mapped declarations across `12` `.lean` files, `0` custom axioms, `0` cited axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/chebotarev_sato_tate_abelian_surfaces_v2.pdf` — Frozen `v2` manuscript PDF (39 pages).
+- `paper/chebotarev_sato_tate_abelian_surfaces_v2.tex` — Public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1`](https://github.com/david44hello/paper_chebotarev-sato-tate-abelian-surfaces/tree/v1/lean), Apache License 2.0).
+- Earlier release: tag [`v1`](https://github.com/david44hello/paper_chebotarev-sato-tate-abelian-surfaces/tree/v1).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`17` mapped declarations across `17` mapped rows of `29` total rows: `7` unconditional + `10` conditional, `0` custom axioms, `0` cited axioms; arithmetic theorems including Theorem A and Theorems C, D, E, H, I remain in paper):** The arithmetic theorems, including Theorem A, remain outside Lean. Given the stated character means, moment identities, and Weil bounds, the following deductions are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, checked with `lake comparator` using `nanoda 0.4.32`) from Lean's three standard axioms: the semicircle laws of Theorem B and the fact that the isogenous inert law has second moment `2` (Part I), together with the identity covariance and trace-sign lower-density bounds `1/32` and `(6 − √6)/80` of Theorem F, the moments of Theorem G through weight eight (including `588`), and — given integer limits agreeing within each exceptional pair — the vanishing of those integer orders in Section 11.6 for the trivial line (Part IV). See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_chebotarev-sato-tate-abelian-surfaces/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). 7 of 17 checked statements are proved unconditionally (semicircle probability mass and Catalan moments in Theorem B, the isogenous inert second moment in Theorem B, trace-support and root bounds in Section 10.4, dihedral generation of order eight in Section 10.4, and the explicit eighth and fourth moment values in Theorem G), and 10 (the split and inert semicircle laws of Theorem B, identity and joint covariance of Theorem F, general and explicit sign-density bounds of Section 10.2 and Theorem F, split and exchanging degree-eight moment averages of Theorem G, and untwisted integral-order saturation in Section 11.6) are proved from the Weil and Hasse bounds cited from Fite, Kedlaya, Rotger, and Sutherland, 2012 together with unformalized automorphic L-function, prime-mean vanishing, and germ pole-order results established in Sections 2–4, 10.2, and 11.2–11.6 of this paper, additionally assuming eventually nonempty samples for the split and inert laws of Theorem B and the split and exchanging moment averages of Theorem G and eventually positive linear averages with the specified lower-mode and paired integer limits for saturation, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems A, C, D, E, H, and I, prime-counting and Chebotarev steps of Theorem B, automorphic L-functions and potential modularity of Section 10 and Theorem F, E7/E8 constant terms, twisted endoscopy, and twisted saturation of Theorem G, and the unconditional arithmetic statements of Theorems A–I are not formalized as stated.
 
 ## How to Verify
 
